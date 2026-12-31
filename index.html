@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alerta Vermelho Vivo: dashboard do alerta de calor por estado e regiao</title>
+<meta name="description" content="Dashboard BI completo do alerta vermelho do Inmet de 30/12/2026: 2.387 municipios em 15 estados e no DF, variacao de +447 contra o alerta anterior, mapa por estado, filtros cruzados, serie de persistencia, ranking, tabela exportavel e metodologia.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="elevacao-a11y.css">
+<meta property="og:title" content="Alerta Vermelho Vivo">
+<meta property="og:description" content="2.387 municipios em alerta vermelho em 30/12/2026, +447 contra o alerta anterior. Dashboard por estado, regiao e persistencia, sem inventar contagem por estado.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://manoelvictord.github.io/alerta-vermelho-vivo/">
+<link rel="canonical" href="https://manoelvictord.github.io/alerta-vermelho-vivo/">
+<meta name="theme-color" content="#2b1a12">
+<link rel="manifest" href="manifest.webmanifest">
+<script src="frame-buster.js"></script>
+<script src="observabilidade-ui.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Alerta Vermelho Vivo","url":"https://manoelvictord.github.io/alerta-vermelho-vivo/","description":"Dashboard BI do alerta vermelho de calor do Inmet por estado, regiao e persistencia, com KPIs, filtros, ranking e metodologia.","inLanguage":"pt-BR","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"}}</script>
+</head>
+<body>
+<a class="skip-link" href="#conteudo">Pular para o conteudo</a>
+<header class="capa">
+  <p class="capa-selo">Sala de situacao · Inmet 30/12/2026 · fonte e data em cada numero</p>
+  <h1>Alerta <span class="tinta-vermelha">Vermelho</span> Vivo</h1>
+  <p class="capa-sub">O alerta vermelho do Inmet de 30/12/2026 cobre <strong>2.387 municipios em
+  15 estados e no DF</strong>, grande perigo com temperaturas pelo menos 5 graus acima da media
+  por mais de cinco dias. Contra o alerta anterior, de 1.940 municipios, sao
+  <strong>+447 municipios (+23%)</strong>. A fonte publica total e estados, nao contagem por
+  estado: aqui esse campo fica nao publicado, nunca zero inventado.</p>
+  <p id="hero-fonte">Fonte principal: Inmet, alerta vermelho de 30/12/2026.</p>
+  <p class="frescor" id="frescor-aviso" role="status">Recorte coletado em 31/12/2026, revisar ate 07/01/2027.</p>
+</header>
+<nav class="indice" aria-label="Visoes do dashboard">
+  <button type="button" class="aba ativa" data-aba="panorama">Panorama</button>
+  <button type="button" class="aba" data-aba="persistencia">Persistencia</button>
+  <button type="button" class="aba" data-aba="estados">Estados e ranking</button>
+  <button type="button" class="aba" data-aba="metodologia">Metodologia e fontes</button>
+</nav>
+<main id="conteudo">
+  <section class="secao filtros" aria-labelledby="titulo-filtros">
+    <h2 id="titulo-filtros">Filtros que cruzam o painel</h2>
+    <div class="campos">
+      <label>Regiao
+        <select id="filtro-regiao">
+          <option value="todos">Todas as regioes</option>
+          <option value="norte">Norte</option>
+          <option value="nordeste">Nordeste</option>
+          <option value="centro-oeste">Centro-Oeste</option>
+          <option value="sudeste">Sudeste</option>
+          <option value="sul">Sul</option>
+        </select>
+      </label>
+      <label>Buscar estado
+        <input id="busca" type="search" autocomplete="off" placeholder="Ex.: Bahia, SP, Paraiba">
+      </label>
+    </div>
+    <p id="filtro-erro" class="erro" role="alert" hidden></p>
+    <p id="estado" role="status" aria-live="polite" aria-busy="true">Carregando o painel...</p>
+  </section>
+
+  <section class="visao" id="visao-panorama" aria-labelledby="titulo-kpis">
+    <h2 id="titulo-kpis">KPIs com variacao e contexto</h2>
+    <div id="kpis" class="kpis"><div class="kpi-valor">2.387</div><div class="kpi-valor">+447 municipios (+23%)</div><div class="kpi-valor">pelo menos +5 graus</div></div>
+    <h2>Mapa esquematico por estado</h2>
+    <div id="mapa" class="mapa" aria-label="Mapa esquematico dos estados em alerta"></div>
+    <h2>Distribuicao por regiao</h2>
+    <div id="distribuicao" class="distribuicao"></div>
+  </section>
+
+  <section class="visao" id="visao-persistencia" hidden aria-labelledby="titulo-marcos">
+    <h2 id="titulo-marcos">Serie do episodio e persistencia</h2>
+    <div id="marcos" class="marcos"></div>
+    <p class="nota">Onda desde 23/12/2026, alerta anterior de 1.940 municipios, alerta
+    vermelho de 2.387 em 30/12/2026 e persistencia prevista ate pelo menos 07/01/2027
+    segundo a Climatempo. Clique em um marco para detalhar.</p>
+  </section>
+
+  <section class="visao" id="visao-estados" hidden aria-labelledby="titulo-ranking">
+    <h2 id="titulo-ranking">Ranking de estados no alerta</h2>
+    <div class="acoes"><button type="button" id="exportar-csv">Exportar tabela em CSV</button></div>
+    <div class="tabela-rolavel" tabindex="0" role="region" aria-label="Tabela rolavel: estados em alerta vermelho">
+      <table id="tabela-estados">
+        <caption>Estados e DF no alerta vermelho de 30/12/2026. Contagem de municipios por estado nao publicada pela fonte.</caption>
+        <thead><tr><th scope="col">UF</th><th scope="col">Estado</th><th scope="col">Regiao</th><th scope="col">Municipios</th><th scope="col">Periodo</th><th scope="col">Fonte</th></tr></thead>
+        <tbody id="corpo-tabela"></tbody>
+      </table>
+    </div>
+    <p id="vazio" hidden>Nenhum estado para esse filtro. Afrouxe a regiao ou a busca.</p>
+  </section>
+
+  <section class="visao" id="visao-metodologia" hidden aria-labelledby="titulo-metodologia">
+    <h2 id="titulo-metodologia">Metodologia, qualidade e frescor</h2>
+    <ul>
+      <li>Fonte primaria: Inmet, alerta vermelho de 30/12/2026, 2.387 municipios em 15 estados e no DF.</li>
+      <li>Variacao: +447 municipios contra o alerta anterior de 1.940, calculo declarado.</li>
+      <li>Contagem por estado nao publicada pela fonte: campo nao publicado, nunca zero.</li>
+      <li>Persistencia ate 07/01/2027 segundo a Climatempo, dezembro de 2026.</li>
+      <li>Frescor: coletado em 31/12/2026, revisar ate 07/01/2027, gate que falha ao vencer.</li>
+      <li>Limite: nao substitui o aviso oficial do Inmet nem a Defesa Civil.</li>
+    </ul>
+  </section>
+
+  <section id="detalhe" class="detalhe" hidden aria-live="polite" aria-label="Detalhe selecionado"></section>
+</main>
+<footer class="rodape">
+  <p>Alerta Vermelho Vivo, codigo aberto MIT. Painel de gestao do episodio: confira o
+  alerta vigente no Inmet antes de decidir.</p>
+</footer>
+<script type="module" src="src/app.mjs"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+ALERTA VERMELHO VIVO: estados no alerta de calor (municipios no alerta (total publicado))
+Registros no recorte: 16 UFs em alerta vermelho. Contagem por estado nao publicada nunca vira zero.
+Registros exibidos: 16 de 16.
+BA Bahia: não publicado no recorte municipios, acesso 23 a 30/12/2026; aviso público 0 dias após o fim do acesso (30/12/2026); campos: temperatura pelo menos 5 graus acima da media
+CE Ceara: não publicado no recorte municipios, acesso 23 a 30/12/2026; aviso público 0 dias após o fim do acesso (30/12/2026); campos: temperatura pelo menos 5 graus acima da media
+DF Distrito Federal: não publicado no recorte municipios, acesso 23 a 30/12/2026; aviso público 0 dias após o fim do acesso (30/12/2026); campos: temperatura pelo menos 5 graus acima da media
+ES Espirito Santo: não publicado no recorte municipios, acesso 23 a 30/12/2026; aviso público 0 dias após o fim do acesso (30/12/2026); campos: temperatura pelo menos 5 graus acima da media
+GO Goias: não publicado no recorte municipios, acesso 23 a 30/12/2026; aviso público 0 dias após o fim do acesso (30/12/2026); campos: temperatura pelo menos 5 graus acima da media
+MA Maranhao: não publicado no recorte municipios, acesso 23 a 30/12/2026; aviso público 0 dias após o fim do acesso (30/12/2026); campos: temperatura pelo menos 5 graus acima da media
+MG Minas Gerais: não publicado no recorte municipios, acesso 23 a 30/12/2026; aviso público 0 dias após o fim do acesso (30/12/2026); campos: temperatura pelo menos 5 graus acima da media
+MS Mato Grosso do Sul: não publicado no recorte municipios, acesso 23 a 30/12/2026; aviso público 0 dias após o fim do acesso (30/12/2026); campos: temperatura pelo menos 5 graus acima da media
+MT Mato Grosso: não publicado no recorte municipios, acesso 23 a 30/12/2026; aviso público 0 dias após o fim do acesso (30/12/2026); campos: temperatura pelo menos 5 graus acima da media
+PB Paraiba: não publicado no recorte municipios, acesso 23 a 30/12/2026; aviso público 0 dias após o fim do acesso (30/12/2026); campos: temperatura pelo menos 5 graus acima da media
+PE Pernambuco: não publicado no recorte municipios, acesso 23 a 30/12/2026; aviso público 0 dias após o fim do acesso (30/12/2026); campos: temperatura pelo menos 5 graus acima da media
+PI Piaui: não publicado no recorte municipios, acesso 23 a 30/12/2026; aviso público 0 dias após o fim do acesso (30/12/2026); campos: temperatura pelo menos 5 graus acima da media
+PR Parana: não publicado no recorte municipios, acesso 23 a 30/12/2026; aviso público 0 dias após o fim do acesso (30/12/2026); campos: temperatura pelo menos 5 graus acima da media
+RJ Rio de Janeiro: não publicado no recorte municipios, acesso 23 a 30/12/2026; aviso público 0 dias após o fim do acesso (30/12/2026); campos: temperatura pelo menos 5 graus acima da media
+SP Sao Paulo: não publicado no recorte municipios, acesso 23 a 30/12/2026; aviso público 0 dias após o fim do acesso (30/12/2026); campos: temperatura pelo menos 5 graus acima da media
+TO Tocantins: não publicado no recorte municipios, acesso 23 a 30/12/2026; aviso público 0 dias após o fim do acesso (30/12/2026); campos: temperatura pelo menos 5 graus acima da media
+Resumo gerado em 2026-12-31.
+Recorte declarado de 31/12/2026: alerta vermelho do Inmet de 30/12/2026 com 2.387 municipios em 15 estados e no DF. A fonte publica total e estados, nao contagem por estado: aqui esse campo fica nao publicado, nunca zero. Confira o alerta vigente no Inmet antes de decidir; este painel nao e previsao do tempo.

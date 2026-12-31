@@ -1,0 +1,413 @@
+{
+  "frescor": {
+    "coletadoEm": "2026-12-31",
+    "validadeDias": 7,
+    "revisarAte": "2027-01-07"
+  },
+  "kpis": [
+    {
+      "id": "total-2387",
+      "rotulo": "Municipios em alerta vermelho",
+      "valor": "2.387",
+      "detalhe": "Total publicado pelo Inmet em 30/12/2026, em 15 estados e no DF.",
+      "fonte": "Inmet, 2.387 municipios em alerta vermelho em 30/12/2026; alerta anterior de 1.940 municipios",
+      "dataFonte": "30/12/2026"
+    },
+    {
+      "id": "variacao",
+      "rotulo": "Variacao contra o alerta anterior",
+      "valor": "+447 municipios (+23%)",
+      "detalhe": "De 1.940 para 2.387 municipios entre o alerta anterior e o de 30/12/2026.",
+      "fonte": "Inmet, dezembro de 2026",
+      "dataFonte": "30/12/2026"
+    },
+    {
+      "id": "desvio",
+      "rotulo": "Desvio de temperatura",
+      "valor": "pelo menos +5 graus",
+      "detalhe": "Acima da media por mais de cinco dias, criterio do alerta vermelho.",
+      "fonte": "Inmet, 30/12/2026",
+      "dataFonte": "30/12/2026"
+    },
+    {
+      "id": "persistencia",
+      "rotulo": "Persistencia prevista",
+      "valor": "ate 07/01/2027",
+      "detalhe": "Calor persistente em areas do interior de SP, MG, ES, GO, TO, MA, PI, PE, BA e DF.",
+      "fonte": "Climatempo, dezembro de 2026",
+      "dataFonte": "30/12/2026"
+    }
+  ],
+  "incidentes": [
+    {
+      "id": "ba-alerta",
+      "codigo": "BA",
+      "orgao": "Bahia",
+      "sistema": "alerta vermelho do Inmet",
+      "natureza": "nordeste",
+      "metrica": "municipios",
+      "valor": null,
+      "aproximado": false,
+      "acessoInicio": "2026-12-23",
+      "acessoFim": "2026-12-30",
+      "periodoRotulo": "23 a 30/12/2026",
+      "avisoISO": "2026-12-30",
+      "avisoRotulo": "30/12/2026",
+      "campos": [
+        "temperatura pelo menos 5 graus acima da media"
+      ],
+      "nota": "Bahia esta entre as unidades do alerta vermelho de 30/12/2026. A contagem de municipios por estado nao foi publicada na fonte: aqui ela fica nao publicada, nunca zero.",
+      "fonte": "Inmet, alerta vermelho de 30/12/2026",
+      "dataFonte": "30/12/2026"
+    },
+    {
+      "id": "ce-alerta",
+      "codigo": "CE",
+      "orgao": "Ceara",
+      "sistema": "alerta vermelho do Inmet",
+      "natureza": "nordeste",
+      "metrica": "municipios",
+      "valor": null,
+      "aproximado": false,
+      "acessoInicio": "2026-12-23",
+      "acessoFim": "2026-12-30",
+      "periodoRotulo": "23 a 30/12/2026",
+      "avisoISO": "2026-12-30",
+      "avisoRotulo": "30/12/2026",
+      "campos": [
+        "temperatura pelo menos 5 graus acima da media"
+      ],
+      "nota": "Ceara esta entre as unidades do alerta vermelho de 30/12/2026. A contagem de municipios por estado nao foi publicada na fonte: aqui ela fica nao publicada, nunca zero.",
+      "fonte": "Inmet, alerta vermelho de 30/12/2026",
+      "dataFonte": "30/12/2026"
+    },
+    {
+      "id": "es-alerta",
+      "codigo": "ES",
+      "orgao": "Espirito Santo",
+      "sistema": "alerta vermelho do Inmet",
+      "natureza": "sudeste",
+      "metrica": "municipios",
+      "valor": null,
+      "aproximado": false,
+      "acessoInicio": "2026-12-23",
+      "acessoFim": "2026-12-30",
+      "periodoRotulo": "23 a 30/12/2026",
+      "avisoISO": "2026-12-30",
+      "avisoRotulo": "30/12/2026",
+      "campos": [
+        "temperatura pelo menos 5 graus acima da media"
+      ],
+      "nota": "Espirito Santo esta entre as unidades do alerta vermelho de 30/12/2026. A contagem de municipios por estado nao foi publicada na fonte: aqui ela fica nao publicada, nunca zero.",
+      "fonte": "Inmet, alerta vermelho de 30/12/2026",
+      "dataFonte": "30/12/2026"
+    },
+    {
+      "id": "go-alerta",
+      "codigo": "GO",
+      "orgao": "Goias",
+      "sistema": "alerta vermelho do Inmet",
+      "natureza": "centro-oeste",
+      "metrica": "municipios",
+      "valor": null,
+      "aproximado": false,
+      "acessoInicio": "2026-12-23",
+      "acessoFim": "2026-12-30",
+      "periodoRotulo": "23 a 30/12/2026",
+      "avisoISO": "2026-12-30",
+      "avisoRotulo": "30/12/2026",
+      "campos": [
+        "temperatura pelo menos 5 graus acima da media"
+      ],
+      "nota": "Goias esta entre as unidades do alerta vermelho de 30/12/2026. A contagem de municipios por estado nao foi publicada na fonte: aqui ela fica nao publicada, nunca zero.",
+      "fonte": "Inmet, alerta vermelho de 30/12/2026",
+      "dataFonte": "30/12/2026"
+    },
+    {
+      "id": "ma-alerta",
+      "codigo": "MA",
+      "orgao": "Maranhao",
+      "sistema": "alerta vermelho do Inmet",
+      "natureza": "nordeste",
+      "metrica": "municipios",
+      "valor": null,
+      "aproximado": false,
+      "acessoInicio": "2026-12-23",
+      "acessoFim": "2026-12-30",
+      "periodoRotulo": "23 a 30/12/2026",
+      "avisoISO": "2026-12-30",
+      "avisoRotulo": "30/12/2026",
+      "campos": [
+        "temperatura pelo menos 5 graus acima da media"
+      ],
+      "nota": "Maranhao esta entre as unidades do alerta vermelho de 30/12/2026. A contagem de municipios por estado nao foi publicada na fonte: aqui ela fica nao publicada, nunca zero.",
+      "fonte": "Inmet, alerta vermelho de 30/12/2026",
+      "dataFonte": "30/12/2026"
+    },
+    {
+      "id": "mt-alerta",
+      "codigo": "MT",
+      "orgao": "Mato Grosso",
+      "sistema": "alerta vermelho do Inmet",
+      "natureza": "centro-oeste",
+      "metrica": "municipios",
+      "valor": null,
+      "aproximado": false,
+      "acessoInicio": "2026-12-23",
+      "acessoFim": "2026-12-30",
+      "periodoRotulo": "23 a 30/12/2026",
+      "avisoISO": "2026-12-30",
+      "avisoRotulo": "30/12/2026",
+      "campos": [
+        "temperatura pelo menos 5 graus acima da media"
+      ],
+      "nota": "Mato Grosso esta entre as unidades do alerta vermelho de 30/12/2026. A contagem de municipios por estado nao foi publicada na fonte: aqui ela fica nao publicada, nunca zero.",
+      "fonte": "Inmet, alerta vermelho de 30/12/2026",
+      "dataFonte": "30/12/2026"
+    },
+    {
+      "id": "ms-alerta",
+      "codigo": "MS",
+      "orgao": "Mato Grosso do Sul",
+      "sistema": "alerta vermelho do Inmet",
+      "natureza": "centro-oeste",
+      "metrica": "municipios",
+      "valor": null,
+      "aproximado": false,
+      "acessoInicio": "2026-12-23",
+      "acessoFim": "2026-12-30",
+      "periodoRotulo": "23 a 30/12/2026",
+      "avisoISO": "2026-12-30",
+      "avisoRotulo": "30/12/2026",
+      "campos": [
+        "temperatura pelo menos 5 graus acima da media"
+      ],
+      "nota": "Mato Grosso do Sul esta entre as unidades do alerta vermelho de 30/12/2026. A contagem de municipios por estado nao foi publicada na fonte: aqui ela fica nao publicada, nunca zero.",
+      "fonte": "Inmet, alerta vermelho de 30/12/2026",
+      "dataFonte": "30/12/2026"
+    },
+    {
+      "id": "mg-alerta",
+      "codigo": "MG",
+      "orgao": "Minas Gerais",
+      "sistema": "alerta vermelho do Inmet",
+      "natureza": "sudeste",
+      "metrica": "municipios",
+      "valor": null,
+      "aproximado": false,
+      "acessoInicio": "2026-12-23",
+      "acessoFim": "2026-12-30",
+      "periodoRotulo": "23 a 30/12/2026",
+      "avisoISO": "2026-12-30",
+      "avisoRotulo": "30/12/2026",
+      "campos": [
+        "temperatura pelo menos 5 graus acima da media"
+      ],
+      "nota": "Minas Gerais esta entre as unidades do alerta vermelho de 30/12/2026. A contagem de municipios por estado nao foi publicada na fonte: aqui ela fica nao publicada, nunca zero.",
+      "fonte": "Inmet, alerta vermelho de 30/12/2026",
+      "dataFonte": "30/12/2026"
+    },
+    {
+      "id": "pb-alerta",
+      "codigo": "PB",
+      "orgao": "Paraiba",
+      "sistema": "alerta vermelho do Inmet",
+      "natureza": "nordeste",
+      "metrica": "municipios",
+      "valor": null,
+      "aproximado": false,
+      "acessoInicio": "2026-12-23",
+      "acessoFim": "2026-12-30",
+      "periodoRotulo": "23 a 30/12/2026",
+      "avisoISO": "2026-12-30",
+      "avisoRotulo": "30/12/2026",
+      "campos": [
+        "temperatura pelo menos 5 graus acima da media"
+      ],
+      "nota": "Paraiba esta entre as unidades do alerta vermelho de 30/12/2026. A contagem de municipios por estado nao foi publicada na fonte: aqui ela fica nao publicada, nunca zero.",
+      "fonte": "Inmet, alerta vermelho de 30/12/2026",
+      "dataFonte": "30/12/2026"
+    },
+    {
+      "id": "pr-alerta",
+      "codigo": "PR",
+      "orgao": "Parana",
+      "sistema": "alerta vermelho do Inmet",
+      "natureza": "sul",
+      "metrica": "municipios",
+      "valor": null,
+      "aproximado": false,
+      "acessoInicio": "2026-12-23",
+      "acessoFim": "2026-12-30",
+      "periodoRotulo": "23 a 30/12/2026",
+      "avisoISO": "2026-12-30",
+      "avisoRotulo": "30/12/2026",
+      "campos": [
+        "temperatura pelo menos 5 graus acima da media"
+      ],
+      "nota": "Parana esta entre as unidades do alerta vermelho de 30/12/2026. A contagem de municipios por estado nao foi publicada na fonte: aqui ela fica nao publicada, nunca zero.",
+      "fonte": "Inmet, alerta vermelho de 30/12/2026",
+      "dataFonte": "30/12/2026"
+    },
+    {
+      "id": "pe-alerta",
+      "codigo": "PE",
+      "orgao": "Pernambuco",
+      "sistema": "alerta vermelho do Inmet",
+      "natureza": "nordeste",
+      "metrica": "municipios",
+      "valor": null,
+      "aproximado": false,
+      "acessoInicio": "2026-12-23",
+      "acessoFim": "2026-12-30",
+      "periodoRotulo": "23 a 30/12/2026",
+      "avisoISO": "2026-12-30",
+      "avisoRotulo": "30/12/2026",
+      "campos": [
+        "temperatura pelo menos 5 graus acima da media"
+      ],
+      "nota": "Pernambuco esta entre as unidades do alerta vermelho de 30/12/2026. A contagem de municipios por estado nao foi publicada na fonte: aqui ela fica nao publicada, nunca zero.",
+      "fonte": "Inmet, alerta vermelho de 30/12/2026",
+      "dataFonte": "30/12/2026"
+    },
+    {
+      "id": "pi-alerta",
+      "codigo": "PI",
+      "orgao": "Piaui",
+      "sistema": "alerta vermelho do Inmet",
+      "natureza": "nordeste",
+      "metrica": "municipios",
+      "valor": null,
+      "aproximado": false,
+      "acessoInicio": "2026-12-23",
+      "acessoFim": "2026-12-30",
+      "periodoRotulo": "23 a 30/12/2026",
+      "avisoISO": "2026-12-30",
+      "avisoRotulo": "30/12/2026",
+      "campos": [
+        "temperatura pelo menos 5 graus acima da media"
+      ],
+      "nota": "Piaui esta entre as unidades do alerta vermelho de 30/12/2026. A contagem de municipios por estado nao foi publicada na fonte: aqui ela fica nao publicada, nunca zero.",
+      "fonte": "Inmet, alerta vermelho de 30/12/2026",
+      "dataFonte": "30/12/2026"
+    },
+    {
+      "id": "rj-alerta",
+      "codigo": "RJ",
+      "orgao": "Rio de Janeiro",
+      "sistema": "alerta vermelho do Inmet",
+      "natureza": "sudeste",
+      "metrica": "municipios",
+      "valor": null,
+      "aproximado": false,
+      "acessoInicio": "2026-12-23",
+      "acessoFim": "2026-12-30",
+      "periodoRotulo": "23 a 30/12/2026",
+      "avisoISO": "2026-12-30",
+      "avisoRotulo": "30/12/2026",
+      "campos": [
+        "temperatura pelo menos 5 graus acima da media"
+      ],
+      "nota": "Rio de Janeiro esta entre as unidades do alerta vermelho de 30/12/2026. A contagem de municipios por estado nao foi publicada na fonte: aqui ela fica nao publicada, nunca zero.",
+      "fonte": "Inmet, alerta vermelho de 30/12/2026",
+      "dataFonte": "30/12/2026"
+    },
+    {
+      "id": "sp-alerta",
+      "codigo": "SP",
+      "orgao": "Sao Paulo",
+      "sistema": "alerta vermelho do Inmet",
+      "natureza": "sudeste",
+      "metrica": "municipios",
+      "valor": null,
+      "aproximado": false,
+      "acessoInicio": "2026-12-23",
+      "acessoFim": "2026-12-30",
+      "periodoRotulo": "23 a 30/12/2026",
+      "avisoISO": "2026-12-30",
+      "avisoRotulo": "30/12/2026",
+      "campos": [
+        "temperatura pelo menos 5 graus acima da media"
+      ],
+      "nota": "Sao Paulo esta entre as unidades do alerta vermelho de 30/12/2026. A contagem de municipios por estado nao foi publicada na fonte: aqui ela fica nao publicada, nunca zero.",
+      "fonte": "Inmet, alerta vermelho de 30/12/2026",
+      "dataFonte": "30/12/2026"
+    },
+    {
+      "id": "to-alerta",
+      "codigo": "TO",
+      "orgao": "Tocantins",
+      "sistema": "alerta vermelho do Inmet",
+      "natureza": "norte",
+      "metrica": "municipios",
+      "valor": null,
+      "aproximado": false,
+      "acessoInicio": "2026-12-23",
+      "acessoFim": "2026-12-30",
+      "periodoRotulo": "23 a 30/12/2026",
+      "avisoISO": "2026-12-30",
+      "avisoRotulo": "30/12/2026",
+      "campos": [
+        "temperatura pelo menos 5 graus acima da media"
+      ],
+      "nota": "Tocantins esta entre as unidades do alerta vermelho de 30/12/2026. A contagem de municipios por estado nao foi publicada na fonte: aqui ela fica nao publicada, nunca zero.",
+      "fonte": "Inmet, alerta vermelho de 30/12/2026",
+      "dataFonte": "30/12/2026"
+    },
+    {
+      "id": "df-alerta",
+      "codigo": "DF",
+      "orgao": "Distrito Federal",
+      "sistema": "alerta vermelho do Inmet",
+      "natureza": "centro-oeste",
+      "metrica": "municipios",
+      "valor": null,
+      "aproximado": false,
+      "acessoInicio": "2026-12-23",
+      "acessoFim": "2026-12-30",
+      "periodoRotulo": "23 a 30/12/2026",
+      "avisoISO": "2026-12-30",
+      "avisoRotulo": "30/12/2026",
+      "campos": [
+        "temperatura pelo menos 5 graus acima da media"
+      ],
+      "nota": "Distrito Federal esta entre as unidades do alerta vermelho de 30/12/2026. A contagem de municipios por estado nao foi publicada na fonte: aqui ela fica nao publicada, nunca zero.",
+      "fonte": "Inmet, alerta vermelho de 30/12/2026",
+      "dataFonte": "30/12/2026"
+    }
+  ],
+  "marcos": [
+    {
+      "dataISO": "2026-12-23",
+      "rotulo": "23/12/2026",
+      "titulo": "Comeca a onda de calor",
+      "detalhe": "Temperaturas sobem e se mantem pelo menos 5 graus acima da media.",
+      "fonte": "Inmet, dezembro de 2026",
+      "dataFonte": "30/12/2026"
+    },
+    {
+      "dataISO": "2026-12-29",
+      "rotulo": "29/12/2026",
+      "titulo": "Alerta anterior: 1.940 municipios",
+      "detalhe": "Dez estados e o DF no alerta anterior ao de 30/12.",
+      "fonte": "Inmet, dezembro de 2026",
+      "dataFonte": "30/12/2026"
+    },
+    {
+      "dataISO": "2026-12-30",
+      "rotulo": "30/12/2026",
+      "titulo": "Alerta vermelho: 2.387 municipios",
+      "detalhe": "Grande perigo em 15 estados e no DF, valido ate 23h59 de 30/12/2026.",
+      "fonte": "Inmet, 30/12/2026",
+      "dataFonte": "30/12/2026"
+    },
+    {
+      "dataISO": "2027-01-07",
+      "rotulo": "07/01/2027",
+      "titulo": "Persistencia prevista ate pelo menos aqui",
+      "detalhe": "Climatempo indica calor persistente em areas do interior de varios estados e no DF.",
+      "fonte": "Climatempo, dezembro de 2026",
+      "dataFonte": "30/12/2026"
+    }
+  ]
+}

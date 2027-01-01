@@ -1,7 +1,7 @@
 {
   "description": "Painel comparável dos incidentes com dados ligados a chaves Pix: 16 registros de 12 incidentes por órgão, período de acesso, campos expostos, pessoas atingidas e dias até o aviso público, sem somar chaves com pessoas, com fonte e data em cada número. Site estático, zero dependência de runtime.",
   "devDependencies": {
-    "@stryker-mutator/core": "^10.1.1",
+    "@stryker-mutator/core": "^10.2.0",
     "axe-core": "4.10.3",
     "knip": "6.57.0",
     "pixelmatch": "^8.0.0",

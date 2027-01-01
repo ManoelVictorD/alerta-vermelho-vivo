@@ -103,7 +103,9 @@ try {
       }
       for (const seletor of ["#kpis", "#marcos", "#detalhe", "#tabela-estados"]) {
         const no = document.querySelector(seletor);
-        if (!no || no.getBoundingClientRect().height === 0) achados.push(`${seletor} não renderizou`);
+        // Marcos, detalhe e tabela vivem em abas ocultas: renderizou
+        // significa existir com conteudo, nao estar visivel no panorama.
+        if (!no || !(no.textContent || "").trim()) achados.push(`${seletor} não renderizou`);
       }
       return achados;
     });

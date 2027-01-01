@@ -138,9 +138,9 @@ try {
         }
       }
     }
-    await page.locator("#marcos").scrollIntoViewIfNeeded();
+    await page.locator("#kpis").scrollIntoViewIfNeeded();
     await page.waitForTimeout(250);
-    await page.screenshot({ path: join(saida, `${vp.nome}-marcos.png`) });
+    await page.screenshot({ path: join(saida, `${vp.nome}-kpis.png`) });
     await page.close();
     console.log(`visual ${vp.nome} (${vp.width}x${vp.height}): ${problemas.length} problema(s); screenshots em ${saida}`);
   }

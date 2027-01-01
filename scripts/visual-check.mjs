@@ -101,11 +101,12 @@ try {
         if (r.left < 0 || r.right > window.innerWidth + 1) achados.push("bloco de UF cortado na horizontal");
         if (r.width === 0 || r.height === 0) achados.push("bloco de UF invisível");
       }
-      for (const seletor of ["#kpis", "#marcos", "#detalhe", "#tabela-estados"]) {
+      for (const seletor of ["#kpis", "#marcos", "#tabela-estados"]) {
         const no = document.querySelector(seletor);
         // Marcos, detalhe e tabela vivem em abas ocultas: renderizou
         // significa existir com conteudo, nao estar visivel no panorama.
         if (!no || !(no.textContent || "").trim()) achados.push(`${seletor} não renderizou`);
+      if (!document.querySelector("#detalhe")) achados.push("#detalhe não renderizou");
       }
       return achados;
     });

@@ -51,6 +51,8 @@ describe("estados da interface (A95)", () => {
   it("erro de validação segue com role alert no HTML", () => {
     const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
     assert.match(html, /id="filtro-erro" class="erro" role="alert"/);
-    assert.match(html, /aria-busy="true"/); // skeleton inicial do resultado
+    // estado final pre-renderizado (CLS 2027-01-01): sem salto do "Carregando"
+    assert.match(html, /id="estado" role="status" aria-live="polite">Painel atualizado: 16 UF/);
+    assert.doesNotMatch(html, /Carregando o painel/);
   });
 });

@@ -64,7 +64,7 @@ function iniciar() {
     linhas.forEach((item) => {
       const celula = el("button", "uf", item.codigo);
       celula.type = "button";
-      celula.setAttribute("aria-label", item.orgao + ", " + ROTULO_REGIAO[item.natureza] + ", em alerta vermelho");
+      celula.setAttribute("aria-label", item.codigo + " - " + item.orgao + ", " + ROTULO_REGIAO[item.natureza] + ", em alerta vermelho");
       celula.addEventListener("click", () => mostrarDetalhe(
         item.orgao + " (" + item.codigo + "), regiao " + ROTULO_REGIAO[item.natureza] +
         ": " + item.nota + " Fonte: " + item.fonte + ", " + item.dataFonte + "."));

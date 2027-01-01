@@ -44,3 +44,20 @@ tbody tr{cursor:pointer}tbody tr:hover{background:#f7e3c8}
 .contagem{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem}
 .contagem-valor{font-weight:800}
 @media (max-width: 860px){.contagem {grid-template-columns: 1fr}.contagem-valor {text-align: left}}
+@media (forced-colors: active){
+  body,.capa,.rodape,.secao,.visao,.detalhe,.kpi,.marco,table{background:Canvas;color:CanvasText}
+  .capa-selo,.tinta-vermelha,.kpi-valor,.erro{color:CanvasText}
+  .secao,.visao,.detalhe,.kpi,th,td{border-color:CanvasText}
+  .kpi,.marco{border-top-color:CanvasText}
+  .detalhe{border-left-color:Highlight}
+  input,select,button{border:1px solid ButtonText;background:ButtonFace;color:ButtonText}
+  button:disabled{color:GrayText;border-color:GrayText;opacity:1}
+  .aba{background:ButtonFace;color:ButtonText}
+  .aba.ativa{background:Highlight;color:HighlightText;outline:2px solid Highlight;outline-offset:-4px;text-decoration:underline}
+  .uf{background:ButtonFace;color:ButtonText;border:2px solid ButtonText}
+  .barra{background:Highlight;border:1px solid CanvasText;forced-color-adjust:none}
+  tbody tr:hover{outline:2px solid Highlight;outline-offset:-2px}
+  a{color:LinkText}
+  :focus-visible{outline:3px solid Highlight;outline-offset:2px}
+  .skip-link{background:Canvas;color:LinkText;border:2px solid LinkText}
+}

@@ -1,64 +1,98 @@
-# Alerta Vermelho Vivo: operação e contenção
+# Runbook do painel do alerta vermelho de calor
 
-O painel compara incidentes com dados ligados a chaves Pix já
-comunicados pelo Banco Central e pelos órgãos atingidos. São cerca de
-47,9 milhões de chaves desde 2020, com o Sisbajud do CNJ respondendo
-pela imensa maioria. Operar isto é, antes de tudo, não transformar
-ausência de número publicado em zero, e não expor de novo quem já foi
-exposto.
+Este painel lê o alerta vermelho de onda de calor do Inmet de
+30/12/2026, com 2.387 municípios em 15 estados e no DF, e mostra onde
+o calor persiste até pelo menos 07/01/2027 segundo a Climatempo. Não
+há servidor nem banco: a página estática no GitHub Pages nasce de
+`src/data.mjs`, passa por `src/pipeline.mjs` e `src/analytics.mjs` e é
+montada por `src/app.mjs`. Operar aqui é proteger três coisas, nesta
+ordem: o número publicado continua fiel à fonte, o campo que a fonte
+não publicou continua marcado como não publicado e o recorte não
+envelhece em silêncio depois da validade declarada.
 
-## Regra que governa qualquer incidente aqui
+## Subida e publicação de um recorte novo
 
-Nenhum registro deste projeto contém chave, CPF ou conta de pessoa
-atingida: só agregados publicados, com fonte e data. Se um dia um
-arquivo em `data/` trouxer campo individual, isso é incidente de
-privacidade do próprio projeto: retire do ar primeiro, investigue
-depois, e siga `docs/INCIDENT-RESPONSE.md`. A contenção precede o
-diagnóstico, sempre.
+1. Confirme o comunicado vigente no portal do Inmet e anote total de
+   municípios, unidades da federação listadas, critério de desvio de
+   temperatura e prazo de validade do alerta, com data de cada fato.
+2. Atualize somente `src/data.mjs`: `FONTE_BCB`, `FONTE_TOTAL`,
+   `FRESCOR`, `INCIDENTES`, `MARCOS` e `KPIS` precisam contar a mesma
+   história. Contagem por estado ausente na fonte fica `null`.
+3. Rode `npm run ingest` e depois `npm run export-data` para regenerar
+   `data/incidentes.csv`, `data/incidentes-pessoas.csv` e
+   `data/resumo-recorte.txt`. Confira o diff dos CSVs linha a linha:
+   estado que entrou ou saiu do alerta tem de aparecer ali.
+4. Rode `npm test` e `npm run test:coverage`. A suíte trava a
+   invariante de que valor não publicado nunca vira zero e de que a
+   variação contra o alerta anterior fecha com os dois totais.
+5. A publicação sai pelo workflow `.github/workflows/pages.yml` após o
+   merge na branch principal. Depois da subida, abra a página como
+   leitor, filtre por uma região, clique em uma unidade da federação
+   do mapa e exporte a tabela, conferindo se o total exibido é o do
+   comunicado e não o do recorte anterior.
 
-## Sintomas e leitura de cada um
+## Saúde, frescor e sinais que importam
 
-- Total de chaves mudando sem incidente novo no recorte: alguém
-  editou `src/data.mjs` sem fonte; o diff de
-  `data/incidentes.csv` após `npm run export-data` mostra onde.
-- Órgão com dias até o aviso negativo: período de acesso e data do
-  comunicado trocados no registro; corrija na fonte única e rode
-  `npm test`, que trava essa invariante.
-- Campo exibido como zero onde a fonte não publicou: defeito grave
-  de honestidade do dado. O correto é "não publicado", e o teste de
-  `src/pipeline.mjs` existe para barrar a conversão silenciosa.
-- Página no ar, gráfico vazio: confira `npm run console-check` e o
-  carregamento de `src/app.mjs` antes de suspeitar do dado.
+- Disponibilidade: `.github/workflows/uptime.yml` verifica a página
+  de hora em hora. O objetivo registrado em `docs/SLO.md` é 99% das
+  verificações no mês, com orçamento de erro de 1% e alerta por taxa
+  de queima calculado por `scripts/taxa-de-queima.mjs`.
+- Frescor do dado: `FRESCOR.revisarAte` em `src/data.mjs` declara até
+  quando o recorte vale. Passada essa data sem comunicado novo
+  incorporado, o gate de frescor reprova no CI. Painel de calor com
+  alerta vencido exibido como vigente é defeito, não detalhe.
+- Console do navegador: `npm run console-check` precisa sair sem
+  mensagens. Gráfico vazio com página no ar costuma ser erro de
+  carregamento de `src/app.mjs`, não falta de dado.
+- Acessibilidade: `npm run axe-check` e `npm run teclado-check`
+  cobrem foco visível, ordem de tabulação das abas e dos botões de
+  unidade da federação e o bloco de cores forçadas de `styles.css`,
+  onde aba ativa, barra de distribuição e foco usam cores de sistema.
 
-## Rotina de atualização do recorte
+## Diagnóstico por sintoma
 
-Incidente novo só entra com comunicado oficial, período, campos e
-quantidades publicados. `npm run ingest` incorpora a fonte declarada,
-`npm run export-data` regenera os CSVs e o resumo do recorte, e a
-suíte confirma que chaves, pessoas e cadastros continuam grandezas
-separadas. A subida é pelo `pages.yml`; depois dela, abra o painel e
-confira o caso mais recente e o total acumulado como leitor.
+- Total de municípios mudou sem comunicado novo: alguém editou
+  `src/data.mjs` sem fonte. Compare `KPIS` com `FONTE_TOTAL` e com o
+  diff de `data/incidentes.csv`; corrija na fonte única e cite o
+  comunicado na mensagem de commit.
+- Unidade da federação aparece com zero município: conversão
+  silenciosa de `null` em número em `src/pipeline.mjs` ou em
+  `src/analytics.mjs`. É o defeito mais grave deste painel, porque
+  inventa precisão que o Inmet não publicou. Reproduza em teste antes
+  de corrigir e confira a tabela exportada depois.
+- Marco da série de persistência fora de ordem ou com data trocada:
+  revise `MARCOS` em `src/data.mjs`, do início da onda em 23/12/2026
+  ao marco de persistência de 07/01/2027, e rode a suíte completa.
+- Filtro de região não cruza com o mapa: o estado dos filtros vive em
+  `src/app.mjs` e os agregados em `src/analytics.mjs`; teste o cruzamento
+  região, estado e persistência antes de mexer no desenho.
+- Gate de frescor reprovando com página correta: o recorte venceu.
+  Não estenda `revisarAte` sem comunicado novo; incorpore a fonte ou
+  declare o encerramento do episódio no painel e no CHANGELOG.
 
-## Saúde e frescor
+## Rollback sem apagar o histórico do que foi exibido
 
-Disponibilidade medida pelo `uptime.yml`, orçamento de erro mensal
-de 1% e alerta por taxa de queima em `docs/SLO.md`. O segundo sinal
-de saúde é o frescor do recorte: comunicado novo do Banco Central sem
-registro correspondente por mais que a validade declarada reprova o
-CI, porque painel de exposição desatualizado passa falsa sensação de
-que o problema parou.
+Página quebrada volta pela versão anterior publicada no Pages,
+revertendo o commit que quebrou a montagem e aguardando o
+`.github/workflows/pages.yml` concluir, com conferência visual do
+mapa e da tabela em seguida. Número errado segue caminho diferente:
+corrige-se para frente em `src/data.mjs`, com a fonte nova citada e
+registro no CHANGELOG, preservando o que foi exibido e por quê.
+Apagar um estado do recorte sem justificativa pública é proibido
+neste projeto; remoção só com erro comprovado da fonte, documentado
+na issue correspondente. O drill de rollback do CI mede o tempo de
+republicação e precisa continuar verde após qualquer mudança de
+workflow.
 
-## Rollback e correção
+## Escalação e contatos
 
-Página quebrada volta pelo commit anterior no Pages. Número errado,
-não: corrige-se para frente em `src/data.mjs`, com a fonte nova citada
-e registro no CHANGELOG, preservando o histórico do que foi exibido.
-Apagar um incidente do recorte sem justificativa pública é proibido
-neste projeto; remoção só com erro comprovado da fonte, documentado.
-
-## Contatos e escalação
-
-Mantenedor: Manoel Victor Duarte. Divergência de número entra como
-issue citando o comunicado oficial. Suspeita de dado pessoal no
-repositório escala direto para ele pelo canal privado do
-`SECURITY.md`, no mesmo dia, sem esperar a próxima rotação.
+Mantenedor e responsável pelo recorte: Manoel Victor Duarte.
+Divergência de número entra como issue citando o comunicado oficial
+do Inmet ou da Climatempo, com data e trecho conferível. Suspeita de
+dado pessoal no repositório, que não deveria existir porque o painel
+só guarda agregados publicados, escala direto para o mantenedor pelo
+canal privado descrito em `SECURITY.md`, no mesmo dia. Falha de
+disponibilidade com queima de orçamento em nível de incidente aciona
+o mantenedor antes de qualquer correção cosmética, e o episódio só
+fecha com verificação nova de uptime e de frescor, nunca por
+ausência de verificação.

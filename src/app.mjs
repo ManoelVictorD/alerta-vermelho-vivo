@@ -22,7 +22,7 @@ function iniciar() {
     aba.addEventListener("click", () => {
       document.querySelectorAll(".aba").forEach((x) => x.classList.toggle("ativa", x === aba));
       ["panorama", "persistencia", "estados", "metodologia"].forEach((nome) => {
-        $("visao-" + nome).hidden = nome !== aba.dataset.aba;
+        $("visao-" + nome).hidden = nome !== /** @type {HTMLElement} */ (aba).dataset.aba;
       });
     });
   });
@@ -49,8 +49,8 @@ function iniciar() {
   });
 
   function renderizar() {
-    const regiao = $("filtro-regiao").value;
-    const busca = $("busca").value;
+    const regiao = /** @type {HTMLSelectElement} */ ($("filtro-regiao")).value;
+    const busca = /** @type {HTMLInputElement} */ ($("busca")).value;
     let linhas;
     try {
       linhas = filtrarIncidentes(INCIDENTES, { natureza: regiao, busca });

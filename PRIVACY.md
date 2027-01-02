@@ -35,3 +35,7 @@ obrigação de sigilo registrada para quem acessa, encerramento de acesso
 ao sair da função ou do contrato, recolhimento ou apagamento de cópias
 com registro e conservação posterior somente para a finalidade
 autorizada, sob as mesmas medidas de segurança.
+
+## Fronteira do artigo 44, 2027-01-02
+
+Painel de agregado publico de incidente, sem dado pessoal individual e sem titular identificavel; artigo 44 N/A nomeado em 2027-01-02.

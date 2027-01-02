@@ -248,3 +248,26 @@ pares em vez de apenas afirmar que ela existe. Fonte das práticas:
 baseline A196, com Apple Developer Documentation, NCSC, Google SRE
 Workbook capítulo 5, OWASP WSTG-CONF-06, NIST SP 800-218 prática RV.3,
 LGPD artigo 47 e NIST SP 800-142.
+
+## Especialistas ESP-08 a ESP-14 em 2027-01-02, A208
+
+Base: HEAD a1553fd57a10addb543927af9f1e8d9f425e888b. O painel de incidentes com chaves Pix foi relido
+nos filtros, nas contagens por metrica e nos dias ate o aviso
+publico, sem somar grandezas diferentes.
+
+- ESP-08 desktop: N/A nomeado. Site estatico sem casca de mesa;
+  nenhum download e iniciado por sessao Electron.
+- ESP-09 IoT: N/A nomeado. Nenhum dispositivo e entregue ou
+  gerenciado; o recorte e documento publico de orgao.
+- ESP-10 SRE: PASSA. `docs/SLO.md` descreve a degradacao do painel
+  publicado: recorte velho ou parcial aparece sinalizado com a data
+  do dado, em vez de sumir ou fingir frescor.
+- ESP-11 ofensiva: N/A nomeado. Leitura publica sem login; nao ha
+  cookie de sessao emitido antes de autenticacao alguma.
+- ESP-12 AppSec: PASSA. Reuso registrado em `docs/REUSO-SOFTWARE.md`:
+  zero dependencia de runtime, ferramentas de teste consagradas e
+  procedencia por SBOM e Dependabot.
+- ESP-13 LGPD: N/A nomeado. So agregado publico de incidente, sem
+  dado pessoal individual e sem titular identificavel no painel.
+- ESP-14 QA: PASSA. Cobertura de instrucoes de `diasAcesso`,
+  `diasAteAviso` e `filtrarIncidentes` em teste executavel novo.

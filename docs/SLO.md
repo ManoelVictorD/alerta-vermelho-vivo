@@ -28,3 +28,16 @@ com 72 h pega queima lenta que as janelas curtas não veem. Detecção: a
 verificação horária limita a detecção do par 24 h com 1 h a cerca de uma
 hora. Rearme: o incidente só fecha com a janela curta abaixo do limiar
 em verificação nova, nunca por ausência de verificação.
+
+## Degradacao graciosa do painel, 2027-01-02
+
+Gatilho: recorte de incidentes vencido, fonte sem atualizacao no mes
+ou filtro que devolve conjunto vazio. Reducao: o painel mostra o
+ultimo recorte valido com a data do dado em destaque, contagens
+parciais sinalizadas e exportacao declarando o periodo coberto.
+Limite aceito: numero nao publicado continua nulo, nunca zero, mesmo
+no modo degradado. Sinalizacao: frescor visivel junto as contagens,
+nao escondido em rodape. Exercicio: testes de frescor e de filtro
+vazio cobrem o caminho; retorno ao completo quando a fonte nova entra
+validada. Sem realimentacao: degradar nao dispara coleta automatica
+nem soma grandeza incompativel para preencher buraco.
